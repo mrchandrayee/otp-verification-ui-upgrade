@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Responsive OTP verification UI with basic and premium interactive versions.">
+<title>OTP Verification UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>OTP VERIFICATION UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="demo">
+    <h2>BASIC OTP UI</h2>
+    <div class="basic-card">
+      <h3>OTP Verify</h3>
+      <p class="sub">Enter the 4-digit code sent to your phone</p>
+      <div class="otp-inputs basic-inputs" id="basic-otp">
+        <input inputmode="numeric" maxlength="1" aria-label="Basic OTP digit 1">
+        <input inputmode="numeric" maxlength="1" aria-label="Basic OTP digit 2">
+        <input inputmode="numeric" maxlength="1" aria-label="Basic OTP digit 3">
+        <input inputmode="numeric" maxlength="1" aria-label="Basic OTP digit 4">
+      </div>
+      <button class="verify-btn basic-verify" data-verify="basic">Verify OTP</button>
+      <div class="basic-meta"><span id="basic-timer">00:30</span><button type="button" class="resend" data-resend="basic">Resend</button></div>
+      <p class="feedback" id="basic-feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="demo premium-demo">
+    <h2>PREMIUM OTP UI</h2>
+    <div class="premium-card">
+      <div class="premium-inner">
+        <div class="secure-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2.8 19 5.6v5.6c0 4.5-2.9 8-7 10-4.1-2-7-5.5-7-10V5.6z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3>Verify your identity</h3>
+        <p class="premium-sub">Enter the 4-digit code sent to your phone</p>
+        <div class="otp-inputs premium-inputs" id="premium-otp">
+          <input inputmode="numeric" maxlength="1" aria-label="Premium OTP digit 1">
+          <input inputmode="numeric" maxlength="1" aria-label="Premium OTP digit 2">
+          <input inputmode="numeric" maxlength="1" aria-label="Premium OTP digit 3">
+          <input inputmode="numeric" maxlength="1" aria-label="Premium OTP digit 4">
+        </div>
+        <button class="verify-btn premium-verify" data-verify="premium">Continue →</button>
+        <div class="premium-meta"><span id="premium-timer">Resend code in 00:30</span><button type="button" class="premium-resend" data-resend="premium">Resend</button></div>
+        <p class="feedback premium-feedback" id="premium-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript code preview">
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header>
+      <pre><code>&lt;div class="otp-inputs"&gt;
+  &lt;input type="text" maxlength="1"
+    inputmode="numeric"&gt;
+  &lt;input type="text" maxlength="1"
+    inputmode="numeric"&gt;
+  &lt;input type="text" maxlength="1"
+    inputmode="numeric"&gt;
+  &lt;input type="text" maxlength="1"
+    inputmode="numeric"&gt;
+&lt;/div&gt;
+&lt;button class="verify-btn"&gt;
+  Verify OTP
+&lt;/button&gt;</code></pre>
+    </article>
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header>
+      <pre><code>.otp-inputs {
+  display: flex;
+  gap: 10px;
+}
+.otp-inputs input {
+  width: 42px;
+  height: 44px;
+  text-align: center;
+  border: 1px solid #dce3ef;
+  border-radius: 10px;
+  font-size: 18px;
+}
+.otp-inputs input:focus {
+  border-color: #347cf6;
+  outline: 2px solid #347cf633;
+}</code></pre>
+    </article>
+    <article class="code-panel wide">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>JAVASCRIPT</b></header>
+      <pre><code>inputs.forEach((input, index) =&gt; {
+  input.addEventListener("input", () =&gt; {
+    if (input.value && index &lt; inputs.length - 1) {
+      inputs[index + 1].focus();
+    }
+  });
+  input.addEventListener("keydown", event =&gt; {
+    if (event.key === "Backspace" &amp;&amp; !input.value) {
+      inputs[index - 1]?.focus();
+    }
+  });
+});</code></pre>
+    </article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION 🚀</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
